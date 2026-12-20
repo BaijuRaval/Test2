@@ -1,237 +1,47 @@
-<!DOCTYPE html>
-<html lang="en-US">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="color-scheme" content="light only">
-	<meta name="supported-color-schemes" content="light">
-		<style id="im-preview-loader-style">
-		.invitation-website-main{
-			/* `clip` trims horizontal overflow exactly like `hidden` but does
-			   NOT turn <main> into a scroll container — `hidden` did, which
-			   silently broke position:sticky for every block inside it
-			   (hero/hero-palace-arch's "next section slides over" relies on
-			   it). `hidden` stays first as the fallback for old browsers. */
-			overflow-x: hidden;
-			overflow-x: clip;
-		}
-		/* Same problem one level up: the theme's style.min.css sets
-		   `body { overflow-x: hidden }`, which makes <body> the scroll
-		   container and breaks sticky blocks (event/event-palace-gate's
-		   pinned gate) on phones. `html body` outranks that rule even though
-		   the theme stylesheet loads after this. The covers' scroll lock
-		   (inline body overflow:hidden) still wins while it's on. */
-		html body {
-			overflow-x: clip;
-		}
-		.im-preview-loader {
-			position: fixed;
-			inset: 0;
-			z-index: 999999;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			transition: opacity 0.6s ease, filter 0.6s ease;
-			background: #fff;
-		}
-		.im-preview-loader.is-hidden {
-			opacity: 0;
-			filter: blur( 6px );
-			pointer-events: none;
-		}
-		.im-preview-loader__inner {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 15px;
-			animation: im-preview-loader-in 0.7s cubic-bezier( 0.16, 1, 0.3, 1 );
-		}
-		.im-preview-loader__ring-wrap {
-			position: relative;
-			width: 108px;
-			height: 108px;
-		}
-		.im-preview-loader__ring {
-			width: 100%;
-			height: 100%;
-			transform: rotate( -90deg );
-		}
-		.im-preview-loader__ring-track {
-			fill: none;
-			stroke: rgba( 114, 16, 34, 0.1 );
-			stroke-width: 3;
-		}
-		.im-preview-loader__ring-progress {
-			fill: n
-…[1 chars truncated — re-run with head/grep/tail for full output]…
-_icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-						<div class="mal-intro-info__text">
-							We only use your number to log you in and share important updates about your invitation.						</div>
-					</div>
-
-					<!-- Back to start removed: step 1 channel picker is no longer in the user flow. -->
-				</div>
-
-				<!-- Step 3: Verify OTP -->
-				<div class="mal-otp-step mal-otp-step--verify" data-current-channel="whatsapp">
-
-					<!-- Success banner (populated by JS after Send / Resend OTP succeeds) -->
-					<div class="mal-otp-sent" hidden>
-						<span class="mal-otp-sent__check" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 12 15 16 10"/></svg></span>
-						<div class="mal-otp-sent__body">
-							<strong class="mal-otp-sent__title">OTP sent successfully!</strong>
-							<span class="mal-otp-sent__detail">
-								We&#039;ve sent a 6-digit code to								<span class="mal-otp-sent__phone">+91</span>
-								via								<strong class="mal-channel-name mal-channel-name--whatsapp mal-only-wa">WhatsApp</strong>
-								<strong class="mal-channel-name mal-channel-name--sms mal-only-sms">SMS</strong>
-							</span>
-						</div>
-						<span class="mal-otp-sent__channel mal-only-wa" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
-						<span class="mal-otp-sent__channel mal-only-sms" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF7396" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-					</div>
-
-					<h3 class="mal-verify-title">Enter OTP</h3>
-					<p class="mal-verify-subtitle">
-						Enter the 6-digit code sent to your						<span class="mal-only-wa">WhatsApp</span>
-						<span class="mal-only-sms">SMS</span>
-					</p>
-
-					<div class="mal-otp-boxes" role="group" aria-label="One-time password">
-												<input type="text" class="mal-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 1" />
-												<input type="text" class="mal-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 2" />
-												<input type="text" class="mal-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 3" />
-												<input type="text" class="mal-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 4" />
-												<input type="text" class="mal-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 5" />
-												<input type="text" class="mal-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 6" />
-											</div>
-
-					<input type="hidden" id="mal-otp-code" name="otp" />
-
-					<button type="button" class="mal-btn mal-btn--primary mal-otp-verify mal-otp-verify--icon">
-						<span class="mal-otp-verify__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
-						Verify &amp; Login					</button>
-
-					<p class="mal-form-link mal-verify-actions">
-						<a href="#" class="mal-otp-resend">
-							<span class="mal-otp-resend__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
-							Resend OTP						</a>
-						<span class="mal-resend-timer"></span>
-						<span class="mal-verify-actions__sep" aria-hidden="true"></span>
-						<a href="#" class="mal-otp-change-phone">Change number</a>
-					</p>
-
-					<div class="mal-intro-info mal-intro-info--privacy">
-						<span class="mal-intro-info__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
-						<div class="mal-intro-info__text">
-							<strong>Your privacy is important to us</strong>
-							We only use your number to log you in and share important updates about your invitation.						</div>
-					</div>
-
-					<ul class="mal-trust-row mal-trust-row--verify" aria-hidden="true">
-						<li>
-							<span class="mal-trust-row__icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-							100% Secure						</li>
-						<li>
-							<span class="mal-trust-row__icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-							Takes 5 seconds						</li>
-						<li>
-							<span class="mal-trust-row__icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-							No spam ever						</li>
-					</ul>
-				</div>
-			</form>
-
-					</div>
-
-		
-	</div>
-</div>
-			<!-- Facebook Pixel Code -->
-			<noscript>
-				<img
-					height="1"
-					width="1"
-					style="display:none"
-					alt="fbpx"
-					src="https://www.facebook.com/tr?id=1504170944445527&ev=PageView&noscript=1"
-				/>
-			</noscript>
-			<!-- End Facebook Pixel Code -->
-			<!-- Pinterest Pixel Base Code -->
-<script type="text/javascript">
-  !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-
-  pintrk('load', '', { np: "woocommerce" } );
-  pintrk('page');
-</script>
-<!-- End Pinterest Pixel Base Code -->
-<script id="pinterest-tag-placeholder"></script>
-<style type="text/css" media="all">
-body .im-cover-gate__names,body .im-hero-split__name--gilded,body .im-couple-profile__name--gilded{background-image:linear-gradient(120deg,#e8d9a8,#cf9f4a,#80640e,#c9a55d) !important}.wp-block-invitation-management-event-3-column-cards-grid{n background-image:linear-gradient(160deg,oklch(98.5% .012 90) 0%,oklch(96% .03 25) 50%,oklch(97% .03 85) 100%);nn}.wp-block-invitation-management-countdown-full-width-countdown-banner{n background-image:linear-gradient(140deg,oklch(36% .13 18),oklch(28% .08 160)) !important;n}@media screen and (max-width:480px){body .im-gallery-masonry .im-gallery-masonry__grid{display:grid;grid-template-columns:repeat(2,50%)}body .im-gallery-masonry .im-gallery-masonry__frame,body .im-gallery-masonry .im-gallery-masonry__photo{height:100%}body .im-gallery-masonry .im-gallery-masonry__item{transform:none !important}}body .im-guest-rsvp__grid{position:relative}body .im-guest-rsvp{position:relative;z-index:1}body .im-flipcal{position:relative;padding-bottom:51px}body .im-guest-rsvp .im-guest-rsvp__info-card,body .im-guest-rsvp .im-guest-rsvp__map-card{box-shadow:0 24px 60px -24px rgba(122,42,53,.35)}body .im-guest-rsvp .im-guest-rsvp__button{align-items:center;border:1px solid transparent;border-radius:999px;display:inline-flex;font-size:17px;gap:10px;line-height:1;min-height:54px;padding:0 28px;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease;font-weight:400;letter-spacing:0;text-transform:none}body .im-guest-rsvp .im-guest-rsvp__button--solid{box-shadow:0 12px 22px -14px rgba(140,60,70,.6)}body .im-guest-rsvp .im-guest-rsvp__button:hover{box-shadow:0 14px 24px -14px rgba(0,0,0,.35);transform:translateY(-2px)}body .im-guest-rsvp .im-guest-rsvp__button--outline{background-color:#fff8ec !important}@media screen and (max-width:600px){body .im-guest-rsvp{padding-bottom:40px}body .im-guest-rsvp__grid{padding-bottom:0}}.wp-block-invitation-management-thankyou-basic-with-love{n background-image:linear-gradient(140deg,oklch(36% .13 18),oklch(28% .08 160)) !important;n}
-</style>
-	<script>
-		(function () {
-			var c = document.body.className;
-			c = c.replace(/woocommerce-no-js/, 'woocommerce-js');
-			document.body.className = c;
-		})();
-	</script>
-	<script id="wc-cashfree-checkout-js-js" src="https://sdk.cashfree.com/js/v3/cashfree.js?ver=4.8.1"></script>
-<script id="wc-cashfree-checkout-js" src="https://myinvitations.io/wp-content/plugins/cashfree/assets/js/checkout.js?ver=1796925172"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-frontend-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/assets/js/frontend.js?ver=1785769038"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-animations-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/animations.js?ver=1793879563"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-guest-rsvp-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/guest-rsvp.js?ver=1795859996"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-guest-rsvp-map-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/guest-rsvp-map.js?ver=1793885296"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-cursor-glow-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/cursor-glow.js?ver=1785652870"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-gallery-lightbox-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/gallery-lightbox.js?ver=1791980610"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-scratch-card-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/scratch-card.js?ver=1794941440"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-fireworks-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/fireworks.js?ver=1791980610"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-music-toggle-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/music-toggle.js?ver=1793558679"></script>
-<script data-wp-strategy="defer" defer id="invitation-management-cover-gate-js" src="https://myinvitations.io/wp-content/plugins/invitation-management/build/frontend/cover-gate.js?ver=1789844435"></script>
-<script id="wc-facebook-signals-js-extra">
-var wc_facebook_signals_params = {"ajax_url":"https://myinvitations.io/wp-admin/admin-ajax.php","nonce":"bba58fef45","action":"wc_facebook_update_signals_state"};
-//# sourceURL=wc-facebook-signals-js-extra
-</script>
-<script id="wc-facebook-signals-js" src="https://myinvitations.io/wp-content/plugins/facebook-for-woocommerce/assets/js/facebook-for-woocommerce-signals.js?ver=3.7.0"></script>
-<script id="mal-forms-js-extra">
-var malFormsData = {"ajaxUrl":"https://myinvitations.io/wp-admin/admin-ajax.php","nonce":"967d5b16f9","isLoggedIn":"","requireLoginSelectors":[],"loginStyle":"popup","popupEnabled":"1","loginPageUrl":"https://myinvitations.io/my-account/","i18n":{"login":"Login","register":"Register","sendOtp":"Send OTP","verifyOtp":"Verify & Login","sending":"Sending...","verifying":"Verifying...","logging_in":"Logging in...","close":"Close","loginNeeded":"Please log in to continue.","resendIn":"Resend in %s sec"}};
-//# sourceURL=mal-forms-js-extra
-</script>
-<script data-wp-strategy="defer" id="mal-forms-js" src="https://myinvitations.io/wp-content/plugins/multiauth-login/assets/js/mal-forms.js?ver=1778914570"></script>
-<script id="mal-otp-js-extra">
-var malOtpData = {"channels":["whatsapp","sms"]};
-//# sourceURL=mal-otp-js-extra
-</script>
-<script id="mal-otp-js" src="https://myinvitations.io/wp-content/plugins/multiauth-login/assets/js/mal-otp.js?ver=1777790558"></script>
-<script id="mal-modal-js" src="https://myinvitations.io/wp-content/plugins/multiauth-login/assets/js/mal-modal.js?ver=1776792237"></script>
-<script id="myio-smart-search-js-extra">
-var myioSmartSearch = {"ajaxUrl":"https://myinvitations.io/wp-admin/admin-ajax.php","nonce":"3e36f75db6","minChars":"4","popularSearches":["Hindu Wedding Video","Marathi Wedding Invitation","Muslim Wedding Video","First Birthday Invitation","Housewarming Invitation","Engagement Video"]};
-//# sourceURL=myio-smart-search-js-extra
-</script>
-<script id="myio-smart-search-js" src="https://myinvitations.io/wp-content/plugins/myio-smart-search/assets/js/smart-search.min.js?ver=1788189671"></script>
-<script data-wp-strategy="defer" defer id="my-invitations-navigation-js" src="https://myinvitations.io/wp-content/themes/my-invitations/js/navigation.js?ver=1790519675"></script>
-<script id="ipw-button-list-js-js-extra">
-var ipwSettings = {"ajaxUrl":"https://myinvitations.io/wp-admin/admin-ajax.php","checkoutUrl":"https://myinvitations.io/checkout/","nonce":"53d6c7eec4"};
-//# sourceURL=ipw-button-list-js-js-extra
-</script>
-<script data-wp-strategy="defer" defer id="ipw-button-list-js-js" src="https://myinvitations.io/wp-content/plugins/invitation-packages-per-product/assets/js/button-list.js?ver=1780755047"></script>
-<script id="sourcebuster-js-js" src="https://myinvitations.io/wp-content/plugins/woocommerce/assets/js/sourcebuster/sourcebuster.min.js?ver=11.1.2"></script>
-<script id="wc-order-attribution-js-extra">
-var wc_order_attribution = {"params":{"lifetime":1.0e-5,"session":30,"base64":false,"ajaxurl":"https://myinvitations.io/wp-admin/admin-ajax.php","prefix":"wc_order_attribution_","allowTracking":true},"fields":{"source_type":"current.typ","referrer":"current_add.rf","utm_campaign":"current.cmp","utm_source":"current.src","utm_medium":"current.mdm","utm_content":"current.cnt","utm_id":"current.id","utm_term":"current.trm","utm_source_platform":"current.plt","utm_creative_format":"current.fmt","utm_marketing_tactic":"current.tct","session_entry":"current_add.ep","session_start_time":"current_add.fd","session_pages":"session.pgs","session_count":"udata.vst","user_agent":"udata.uag"}};
-//# sourceURL=wc-order-attribution-js-extra
-</script>
-<script id="wc-order-attribution-js" src="https://myinvitations.io/wp-content/plugins/woocommerce/assets/js/frontend/order-attribution.min.js?ver=11.1.2"></script>
-<script id="wc-facebook-pixel-events-js-extra">
-var wc_facebook_pixel_data = {"pixelId":"1504170944445527","eventQueue":[{"name":"PageView","params":{"source":"woocommerce_2","version":"11.1.2","pluginVersion":"3.7.0","user_data":[]},"method":"track","eventId":"05365c26-925c-4db9-b7a7-a6a85d3b3367"}],"agentString":"woocommerce_2-11.1.2-3.7.0"};
-//# sourceURL=wc-facebook-pixel-events-js-extra
-</script>
-<script id="wc-facebook-pixel-events-js" src="https://myinvitations.io/wp-content/plugins/facebook-for-woocommerce/assets/js/frontend/pixel-events.js?ver=3.7.0"></script>
-<script id="facebook-capi-param-builder-js" src="https://unpkg.com/meta-capi-param-builder-clientjs/dist/clientParamBuilder.bundle.js?ver=3.7.0"></script>
-<script id="facebook-capi-param-builder-js-after">
-if (typeof clientParamBuilder !== "undefined") {
-					clientParamBuilder.processAndCollectAllParams(window.location.href);
-				}
-//# sourceURL=facebook-capi-param-builder-js-after
-</script>
-<script id="myio-edit-cta">document.addEventListener("click",function(e){var b=e.target.closest("button[data-url]");if(!b||!b.classList.contains("myio-edit-cta"))return;var u=b.dataset.url;e.ctrlKey||e.metaKey?window.open(u,"_blank"):location.href=u})</script></body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2b171b"><title>Kapil & Sapna | Celestial Promise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#451b25;--wine2:#2b171b;--gold:#c7a56a;--cream:#fbf5ed;--rose:#c98f8b;--ink:#38262a;--muted:#806d6b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300}body.lock{overflow:hidden}img{display:block;max-width:100%}button,input,select{font:inherit}.serif{font-family:'Cormorant Garamond',serif}.script{font-family:'Great Vibes',cursive}.eyebrow{text-transform:uppercase;letter-spacing:.28em;font-size:10px;font-weight:600;color:var(--gold)}.section{padding:100px 22px;position:relative}.wrap{width:min(1120px,100%);margin:auto}.heading{text-align:center;margin:0 auto 48px;max-width:680px}.heading h2{font:500 clamp(42px,6vw,68px)/1 'Cormorant Garamond',serif;margin:12px 0;color:var(--wine)}.heading p{color:var(--muted);font-size:13px;line-height:1.9}.rule{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:16px auto}.rule:before,.rule:after{content:'';height:1px;width:46px;background:linear-gradient(90deg,transparent,var(--gold))}.rule:after{transform:rotate(180deg)}.btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:14px 25px;letter-spacing:.14em;text-transform:uppercase;font-size:10px;transition:.3s}.btn:hover{background:var(--gold);color:var(--wine2);transform:translateY(-2px)}
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at center,#6b3039,#281419 75%);display:grid;place-items:center;overflow:hidden;transition:opacity 1.1s,visibility 1.1s}#gate.hide{opacity:0;visibility:hidden;pointer-events:none}.gate-inner{text-align:center;color:#fff7e9;position:relative;z-index:2}.gate-inner .eyebrow{color:#e6c995}.gate-names{font:clamp(55px,10vw,100px)/.95 'Great Vibes',cursive;margin:25px 0}.gate-date{letter-spacing:.28em;font-size:11px}.gate-heart{color:var(--gold);font-size:24px;margin:22px}.gate-btn{border:1px solid #d6b77f;background:transparent;color:#f7e8c9;padding:15px 28px;letter-spacing:.2em;font-size:10px;text-transform:uppercase;cursor:pointer}.gate-btn:hover{background:#d6b77f;color:#2b171b}.gate-spark{position:absolute;color:#d6b77f;animation:twinkle 2s infinite alternate}@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#1b1014,#54232d 48%,#2a151a);z-index:3;transition:transform 1.5s cubic-bezier(.77,0,.18,1)}.door:after{content:'';position:absolute;inset:4%;border:1px solid #b18a55;opacity:.6}.door.left{left:0;border-right:2px solid #c7a56a}.door.right{right:0;border-left:2px solid #c7a56a}.door.open-left{transform:translateX(-102%)}.door.open-right{transform:translateX(102%)}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;color:#fff8ed;overflow:hidden;background:#29191b}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;animation:heroZoom 24s ease-in-out infinite alternate}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,13,17,.25),rgba(34,15,20,.75))}.hero-content{position:relative;z-index:1;padding:90px 20px}.hero .eyebrow{color:#ead4a8}.hero h1{font:clamp(68px,12vw,140px)/.83 'Great Vibes',cursive;margin:32px 0 22px;text-shadow:0 4px 35px #180b0e}.hero h1 span{display:block}.hero-date{letter-spacing:.35em;font-size:11px}.hero-illustration{width:min(250px,48vw);margin:30px auto 0;filter:drop-shadow(0 12px 25px #160a0a)}.scroll-cue{margin-top:50px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;opacity:.8;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(8px)}}@keyframes heroZoom{to{transform:scale(1.09)}}
+#couple{background:#fbf6ef}.couple-grid{display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;gap:28px}.person{text-align:center}.person-photo{width:min(290px,100%);aspect-ratio:4/5;object-fit:cover;margin:0 auto 22px;border:8px solid #fff;box-shadow:0 20px 55px #4c28301a}.person h3{font:50px 'Great Vibes',cursive;color:var(--wine);margin:5px}.person p{font-size:11px;line-height:1.8;color:var(--muted)}.couple-heart{text-align:center;color:var(--gold);font-size:46px}.couple-note{text-align:center;font:italic 20px 'Cormorant Garamond',serif;color:var(--wine);margin:44px auto 0}
+.countdown{background:linear-gradient(135deg,#351720,#562630);color:#fff4e5;text-align:center;padding:75px 20px}.countdown h2{font:clamp(35px,5vw,58px) 'Cormorant Garamond',serif;margin:12px}.timer{display:flex;justify-content:center;gap:clamp(15px,4vw,55px);margin:36px 0}.time strong{display:block;font:clamp(35px,6vw,58px) 'Cormorant Garamond',serif;color:#e3c58f}.time span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d7c2b7}.countdown .venue{font-size:11px;line-height:2;color:#e2d0c4;letter-spacing:.08em}
+.events{background:#f4eae0}.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.event-card{background:#fffaf5;box-shadow:0 14px 40px #4a20200d;overflow:hidden;transition:transform .45s,box-shadow .45s}.event-card:hover{transform:translateY(-8px);box-shadow:0 22px 45px #4a202022}.event-card img{width:100%;aspect-ratio:1.35;object-fit:cover;transition:transform .8s}.event-card:hover img{transform:scale(1.05)}.event-body{padding:23px}.event-body h3{font:35px 'Cormorant Garamond',serif;color:var(--wine);margin:0 0 8px}.event-body p{font-size:11px;line-height:1.8;color:var(--muted);min-height:42px}.event-meta{border-top:1px solid #eee1d5;margin-top:18px;padding-top:15px;font-size:10px;line-height:1.9;color:#8d6d69}
+.scratch-section{background:#fbf6ef}.scratch-wrap{max-width:680px;margin:auto;text-align:center}.scratch-card{position:relative;max-width:490px;margin:30px auto 0;padding:52px 25px;background:linear-gradient(135deg,#4a1d28,#2c171d);color:#f8e8c5;border:8px double #c5a36c;box-shadow:0 25px 65px #3c1c2428;overflow:hidden}.scratch-card h3{font:46px 'Great Vibes',cursive;margin:8px}.scratch-date{font:42px 'Cormorant Garamond',serif}.scratch-venue{font-size:10px;line-height:2;letter-spacing:.1em}.scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .6s}.scratch-hint{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-top:15px}
+.gallery{background:#f1e5da}.gallery-grid{columns:3 220px;column-gap:16px}.gallery-item{width:100%;margin:0 0 16px;break-inside:avoid;overflow:hidden;cursor:zoom-in;position:relative}.gallery-item img{width:100%;transition:transform .7s;filter:saturate(.9)}.gallery-item:hover img{transform:scale(1.045)}#lightbox{position:fixed;inset:0;background:#140b0eeF;z-index:80;display:none;place-items:center;padding:25px}#lightbox.show{display:grid}#lightbox img{max-width:min(92vw,1000px);max-height:84vh;object-fit:contain;box-shadow:0 20px 80px #0008}#lightbox button{position:absolute;right:25px;top:20px;background:none;border:0;color:#fff;font-size:38px}
+.families{background:#fbf6ef}.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.family-card{padding:50px 30px;text-align:center;background:#fff;border:1px solid #eee0d4}.family-card h3{font:42px 'Great Vibes',cursive;color:var(--wine);margin:8px}.family-card p{font:18px 'Cormorant Garamond',serif;color:var(--muted);line-height:1.8}.quote{background:linear-gradient(135deg,#391923,#5b2a32);color:#f9ead0;text-align:center;padding:80px 20px}.quote blockquote{font:italic clamp(27px,4vw,44px) 'Cormorant Garamond',serif;max-width:850px;margin:0 auto}.quote .eyebrow{display:block;margin-bottom:25px}
+.rsvp{background:#f1e5da}.rsvp-card{max-width:700px;margin:auto;background:#fffaf5;padding:clamp(25px,5vw,55px);box-shadow:0 20px 60px #44202712}.rsvp-form label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8a6c69;margin:18px 0 8px}.rsvp-form input,.rsvp-form select{width:100%;padding:14px;border:1px solid #e7d8ce;background:#fff;color:var(--ink);outline:none}.rsvp-form input:focus,.rsvp-form select:focus{border-color:var(--gold)}.choices{display:flex;gap:12px}.choice{flex:1;padding:15px;border:1px solid #e4d4c8;background:#fff;color:var(--ink);cursor:pointer}.choice.active{border-color:var(--gold);background:#f8efe2}.rsvp-form .btn{display:block;margin:28px auto 0;background:var(--wine);color:#fff;border-color:var(--wine)}.rsvp-message{text-align:center;color:#6a8a65;font-size:13px;margin-top:15px;display:none}
+.footer{background:#28161b;color:#f6e6cf;text-align:center;padding:65px 20px}.footer .names{font:60px 'Great Vibes',cursive;color:#e0c18a}.footer p{font-size:10px;letter-spacing:.18em;line-height:2}.music{position:fixed;right:20px;bottom:20px;z-index:30;width:50px;height:50px;border-radius:50%;border:1px solid #d8bb82;background:#391923;color:#f7e7c9;box-shadow:0 8px 25px #0003;cursor:pointer}.music.playing{animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.petal{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#e7b8b0;opacity:.65;animation:fall linear forwards}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.section{padding:75px 18px}.couple-grid{grid-template-columns:1fr 40px 1fr;gap:8px}.person-photo{border-width:4px}.person h3{font-size:37px}.person p{font-size:9px}.couple-heart{font-size:28px}.events-grid{grid-template-columns:repeat(2,1fr);gap:12px}.event-body{padding:15px}.event-body h3{font-size:29px}.event-body p{font-size:10px}.event-meta{font-size:9px}.family-grid{gap:12px}.family-card{padding:32px 12px}.family-card h3{font-size:34px}.family-card p{font-size:15px}}@media(max-width:480px){.events-grid{grid-template-columns:1fr}.event-card img{aspect-ratio:1.5}.timer{gap:15px}.time strong{font-size:34px}.time span{font-size:8px}.gallery-grid{columns:2 130px}.family-grid{grid-template-columns:1fr}.hero h1{font-size:72px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body class="lock">
+<div id="gate"><div class="gate-inner"><div class="eyebrow">You're Invited</div><div class="gate-names">Kapil <span style="font-size:.55em;color:#d6b77f">&</span> Sapna</div><div class="gate-date">25 DECEMBER 2026</div><div class="gate-heart">♡</div><button class="gate-btn" id="openInvite">Tap to Open</button></div><div class="door left" id="doorL"></div><div class="door right" id="doorR"></div></div>
+<header class="hero" id="home"><img class="hero-bg" src="https://myinvitations.io/wp-content/uploads/2026/08/hero-bg-CBQW11Si.jpg" alt="Romantic wedding scene"><div class="hero-content"><div class="eyebrow">The Wedding Of</div><h1><span>Kapil Sharma</span><span style="font-size:.55em;color:#e3c58f">&</span><span>Sapna Sharma</span></h1><div class="hero-date">25TH DECEMBER 2026</div><img class="hero-illustration" src="https://myinvitations.io/wp-content/uploads/2026/08/couple-wedding-C_N2Kc1Y.png" alt="Wedding couple illustration"><div class="scroll-cue">Scroll to Explore　⌄</div></div></header>
+<section class="section" id="couple"><div class="wrap"><div class="heading reveal"><span class="eyebrow">Meet the Couple</span><h2>The Bride & The Groom</h2><div class="rule">❦</div><p>Two families, two hearts and one beautiful beginning. We can't wait to celebrate with you.</p></div><div class="couple-grid reveal"><article class="person"><img class="person-photo" src="https://myinvitations.io/wp-content/uploads/2026/08/groom.png" alt="Kapil Sharma"><span class="eyebrow">The Groom</span><h3>Kapil Sharma</h3><p>Son of Mr. Deepak Sharma<br>& Mrs. Poonam Sharma</p></article><div class="couple-heart">♡</div><article class="person"><img class="person-photo" src="https://myinvitations.io/wp-content/uploads/2026/08/bride.png" alt="Sapna Sharma"><span class="eyebrow">The Bride</span><h3>Sapna Sharma</h3><p>Daughter of Mr. Pankaj Sharma<br>& Mrs. Divya Sharma</p></article></div><p class="couple-note reveal">Two Hearts • One Journey • Forever Together</p></div></section>
+<section class="countdown"><span class="eyebrow">The Big Day Is Almost Here</span><h2>Counting Down Until We Say “I Do”</h2><div class="timer" id="timer"><div class="time"><strong id="days">00</strong><span>Days</span></div><div class="time"><strong id="hours">00</strong><span>Hours</span></div><div class="time"><strong id="mins">00</strong><span>Minutes</span></div><div class="time"><strong id="secs">00</strong><span>Seconds</span></div></div><div class="venue">25th December 2026<br>Suryagarh Palace · Kahala Phata, Sam Road<br>Jaisalmer, Rajasthan 345001, India</div></section>
+<section class="section events"><div class="wrap"><div class="heading reveal"><span class="eyebrow">Join Our Celebrations</span><h2>Wedding Functions</h2><div class="rule">✧</div><p>A celebration of love, music, colours and blessings.</p></div><div class="events-grid">
+<article class="event-card reveal"><img src="https://myinvitations.io/wp-content/uploads/2026/08/couple-haldi.png" alt="Haldi celebration"><div class="event-body"><h3>Haldi</h3><p>A celebration of turmeric, laughter, and blessings from our loved ones.</p><div class="event-meta">05 FEBRUARY 2026 · 11:00 AM<br>Family Residence, Jaipur</div></div></article>
+<article class="event-card reveal"><img src="https://myinvitations.io/wp-content/uploads/2026/08/couple-mehendi.png" alt="Mehndi celebration"><div class="event-body"><h3>Mehndi</h3><p>Vibrant colours, traditional music, and intricate henna designs.</p><div class="event-meta">06 FEBRUARY 2026 · 4:00 PM<br>Suryagarh Palace, Jaisalmer</div></div></article>
+<article class="event-card reveal"><img src="https://myinvitations.io/wp-content/uploads/2026/08/couple-sangeet.png" alt="Sangeet celebration"><div class="event-body"><h3>Sangeet</h3><p>A celebration of music, dance, and joyous moments with family and friends.</p><div class="event-meta">08 FEBRUARY 2026 · 7:00 PM<br>Suryagarh Palace, Jaisalmer</div></div></article>
+<article class="event-card reveal"><img src="https://myinvitations.io/wp-content/uploads/2026/08/couple-wedding.png" alt="Wedding celebration"><div class="event-body"><h3>Wedding</h3><p>The moment we say I do, surrounded by everyone we love.</p><div class="event-meta">09 FEBRUARY 2026 · 7:00 PM<br>Suryagarh Palace, Jaisalmer</div></div></article>
+<article class="event-card reveal"><img src="https://myinvitations.io/wp-content/uploads/2026/08/couple-reception.png" alt="Reception celebration"><div class="event-body"><h3>Reception</h3><p>An elegant celebration as we honour the newlyweds.</p><div class="event-meta">10 FEBRUARY 2026 · 7:00 PM<br>Suryagarh Palace, Jaisalmer</div></div></article>
+<article class="event-card reveal"><img src="https://myinvitations.io/wp-content/uploads/2026/08/couple-engagement-DnUMrtZM-1.png" alt="Engagement celebration"><div class="event-body"><h3>Here Is Custom</h3><p>Celebrate this memorable occasion as we create beautiful moments together.</p><div class="event-meta">11 FEBRUARY 2026 · 7:00 PM<br>Suryagarh Palace, Jaisalmer</div></div></article></div></div></section>
+<section class="section scratch-section"><div class="scratch-wrap reveal"><span class="eyebrow">A Little Surprise</span><div class="heading"><h2>Save The Date</h2><p>Scratch the golden card below to uncover the day our forever begins.</p></div><div class="scratch-card"><div class="eyebrow">Save the Date</div><h3>Kapil & Sapna</h3><div class="scratch-date">25 · 12 · 2026</div><div class="scratch-venue">SURYAGARH PALACE<br>JAISALMER, RAJASTHAN</div><canvas class="scratch-canvas" id="scratch"></canvas></div><div class="scratch-hint">✧ Swipe across the card to reveal ✧</div></div></section>
+<section class="section gallery"><div class="wrap"><div class="heading reveal"><span class="eyebrow">Moments</span><h2>Our Photo Album</h2><div class="rule">❦</div><p>A few frames from the little celebrations that brought us here.</p></div><div class="gallery-grid reveal">
+<div class="gallery-item"><img loading="lazy" src="https://myinvitations.io/wp-content/uploads/2026/08/gallery-1.png" alt="Kapil and Sapna memory 1"></div><div class="gallery-item"><img loading="lazy" src="https://myinvitations.io/wp-content/uploads/2026/08/gallery-2.png" alt="Kapil and Sapna memory 2"></div><div class="gallery-item"><img loading="lazy" src="https://myinvitations.io/wp-content/uploads/2026/08/gallery-3.png" alt="Kapil and Sapna memory 3"></div><div class="gallery-item"><img loading="lazy" src="https://myinvitations.io/wp-content/uploads/2026/08/gallery-4.png" alt="Kapil and Sapna memory 4"></div><div class="gallery-item"><img loading="lazy" src="https://myinvitations.io/wp-content/uploads/2026/08/gallery-5.png" alt="Kapil and Sapna memory 5"></div><div class="gallery-item"><img loading="lazy" src="https://myinvitations.io/wp-content/uploads/2026/08/gallery-6.png" alt="Kapil and Sapna memory 6"></div></div></div></section>
+<section class="section families"><div class="wrap"><div class="heading reveal"><span class="eyebrow">With Blessings From Our Families</span><h2>Two Families, One Celebration</h2><p>Two families joining hands with love and gratitude.</p></div><div class="family-grid reveal"><div class="family-card"><span class="eyebrow">The Groom's Family</span><h3>Kapil Sharma</h3><p>Son of Mr. Deepak Sharma<br>& Mrs. Poonam Sharma</p></div><div class="family-card"><span class="eyebrow">The Bride's Family</span><h3>Sapna Sharma</h3><p>Daughter of Mr. Pankaj Sharma<br>& Mrs. Divya Sharma</p></div></div></div></section>
+<section class="quote"><span class="eyebrow">A Promise For Forever</span><blockquote>“Two souls, one heart, one beautiful journey.”</blockquote><div class="rule">♡</div></section>
+<section class="section rsvp" id="rsvp"><div class="wrap"><div class="heading reveal"><span class="eyebrow">Kindly Respond</span><h2>Will You Be Joining Us?</h2><p>We would love to know if you'll be celebrating with us.</p></div><div class="rsvp-card reveal"><form class="rsvp-form" id="rsvpForm"><label>Will you be joining us?</label><div class="choices"><button type="button" class="choice active" data-choice="yes">♡ With joy, we will be there</button><button type="button" class="choice" data-choice="no">With regret, we cannot</button></div><input type="hidden" id="attendance" value="yes"><label for="guestName">Your Name *</label><input id="guestName" required placeholder="Enter your name"><label for="guests">Number of Guests *</label><select id="guests" required><option value="1">1 Guest</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><label for="mobile">Mobile Number (optional)</label><input id="mobile" type="tel" placeholder="+91"><label for="event">Which celebration(s) will you join?</label><select id="event"><option>All Events</option><option>Haldi</option><option>Mehndi</option><option>Sangeet</option><option>Wedding</option><option>Reception</option></select><button class="btn" type="submit">Send RSVP</button><p class="rsvp-message" id="rsvpMessage">Thank you! Your response has been noted in this demo.</p></form></div></div></section>
+<footer class="footer"><div class="names">Kapil & Sapna</div><p>THANK YOU FOR BEING PART OF OUR CELEBRATION<br>MADE WITH ♡ FOR SAPNA SHARMA & KAPIL SHARMA<br>25 · 12 · 2026</p></footer>
+<div id="lightbox"><button aria-label="Close image">×</button><img alt="Expanded wedding gallery image"></div><button class="music" id="musicBtn" aria-label="Toggle wedding music">♫</button><audio id="weddingMusic" loop preload="none" src="https://myinvitations.io/wp-content/uploads/2026/08/ishq_sufiyana_-_piano_cover_gurbani_bhatia_-_magical_fingers_-_pop_chartbusters-_audiotrimmer.com_-1777021014040.wav"></audio>
+<script>
+const gate=document.getElementById('gate');document.getElementById('openInvite').addEventListener('click',()=>{document.getElementById('doorL').classList.add('open-left');document.getElementById('doorR').classList.add('open-right');setTimeout(()=>{gate.classList.add('hide');document.body.classList.remove('lock')},650);});
+const target=new Date('2026-12-25T00:00:00+05:30').getTime();function tick(){let d=Math.max(0,target-Date.now());for(const [id,v] of [['days',Math.floor(d/86400000)],['hours',Math.floor(d/3600000)%24],['mins',Math.floor(d/60000)%60],['secs',Math.floor(d/1000)%60]])document.getElementById(id).textContent=String(v).padStart(2,'0')}tick();setInterval(tick,1000);
+const revealObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>revealObserver.observe(e));
+document.querySelectorAll('.gallery-item img').forEach(img=>img.addEventListener('click',()=>{const box=document.getElementById('lightbox');box.querySelector('img').src=img.src;box.classList.add('show')}));document.querySelector('#lightbox button').addEventListener('click',()=>document.getElementById('lightbox').classList.remove('show'));document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')e.currentTarget.classList.remove('show')});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show')});
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('attendance').value=b.dataset.choice}));document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('rsvpMessage').style.display='block';});
+const audio=document.getElementById('weddingMusic'),musicBtn=document.getElementById('musicBtn');musicBtn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();musicBtn.classList.add('playing')}catch(e){musicBtn.title='Tap again to allow music'}}else{audio.pause();musicBtn.classList.remove('playing')}});
+const canvas=document.getElementById('scratch'),ctx=canvas.getContext('2d');function setupScratch(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.scale(dpr,dpr);ctx.fillStyle='#b7a38a';ctx.fillRect(0,0,r.width,r.height);ctx.fillStyle='#594039';ctx.font='600 11px DM Sans';ctx.textAlign='center';ctx.fillText('✧  SCRATCH TO REVEAL  ✧',r.width/2,r.height/2);ctx.globalCompositeOperation='destination-out'}let drawing=false;function scratch(e){if(!drawing)return;const r=canvas.getBoundingClientRect(),p=e.touches?e.touches[0]:e;ctx.beginPath();ctx.arc(p.clientX-r.left,p.clientY-r.top,23,0,Math.PI*2);ctx.fill();}canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratch(e)});canvas.addEventListener('pointermove',scratch);canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);setupScratch();window.addEventListener('resize',()=>{if(!canvas.classList.contains('done'))setupScratch()});
+let petalTimer=setInterval(()=>{if(document.hidden)return;const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'✿':'♡';p.style.left=Math.random()*100+'vw';p.style.fontSize=8+Math.random()*13+'px';p.style.animationDuration=8+Math.random()*9+'s';p.style.setProperty('--drift',(Math.random()*160-80)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),18000)},900);
+</script></body></html>
